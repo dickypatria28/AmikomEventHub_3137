@@ -49,6 +49,16 @@
                 </svg>
                 Laporan Transaksi
             </a>
+
+            {{-- ✅ Menu Partner --}}
+            <a href="{{ route('admin.partners.index') }}" 
+               class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('admin.partners.*') ? 'bg-indigo-800 text-white' : 'hover:bg-indigo-800' }} rounded-xl font-bold transition">
+                <svg class="w-5 h-5 {{ request()->routeIs('admin.partners.*') ? 'text-indigo-300' : 'text-indigo-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-4-4h-1M9 20H4v-2a4 4 0 014-4h1m4-4a4 4 0 100-8 4 4 0 000 8zm6 4a2 2 0 100-4 2 2 0 000 4zM5 16a2 2 0 100-4 2 2 0 000 4z"></path>
+                </svg>
+                Kelola Partner
+            </a>
+
         </nav>
 
         <div class="pt-6 border-t border-indigo-800">
