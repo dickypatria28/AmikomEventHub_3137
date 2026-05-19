@@ -1,15 +1,13 @@
-@extends('admin.layouts.app')
+@extends('layouts.admin')
 
 @section('page_title', 'Manajemen Kategori')
 @section('page_subtitle', 'Kelola data kategori event')
 
 @section('content')
 
-{{-- Form Search + Tambah --}}
 <div class="bg-white rounded-2xl shadow-sm border p-6 mb-6">
     <div class="flex flex-col md:flex-row gap-4 justify-between">
 
-        {{-- Search --}}
         <form method="GET" action="{{ route('admin.categories.index') }}" class="flex gap-2 w-full md:w-1/2">
             <input type="text" name="search" value="{{ $search ?? '' }}"
                 placeholder="Cari kategori..."
@@ -20,7 +18,6 @@
             @endif
         </form>
 
-        {{-- Form Tambah --}}
         <form method="POST" action="{{ route('admin.categories.store') }}" class="flex gap-2 w-full md:w-1/2">
             @csrf
             <input type="text" name="name" placeholder="Nama kategori baru..." required
@@ -31,7 +28,6 @@
     </div>
 </div>
 
-{{-- Tabel --}}
 <div class="bg-white rounded-2xl shadow-sm border overflow-hidden">
     <table class="w-full text-sm">
         <thead class="bg-slate-50 border-b">
@@ -51,11 +47,9 @@
                 <td class="px-6 py-4 text-slate-400">{{ $category->created_at->format('d M Y') }}</td>
                 <td class="px-6 py-4 text-slate-400">{{ $category->updated_at->format('d M Y') }}</td>
                 <td class="px-6 py-4 flex gap-2">
-                    {{-- Tombol Edit --}}
                     <button onclick="document.getElementById('editModal{{ $category->id }}').classList.remove('hidden')"
                         class="bg-yellow-400 text-white px-3 py-1 rounded-lg text-xs font-bold hover:bg-yellow-500">Edit</button>
 
-                    {{-- Tombol Delete --}}
                     <form method="POST" action="{{ route('admin.categories.destroy', $category->id) }}"
                         onsubmit="return confirm('Yakin hapus kategori ini?')">
                         @csrf
@@ -65,7 +59,6 @@
                 </td>
             </tr>
 
-            {{-- Modal Edit --}}
             <div id="editModal{{ $category->id }}" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
                 <div class="bg-white rounded-2xl p-6 w-full max-w-md shadow-xl">
                     <h3 class="text-lg font-bold mb-4">Edit Kategori</h3>

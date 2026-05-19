@@ -42,7 +42,7 @@ class EventController extends Controller
             'location' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:1',
-            'poster' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
+            'poster' => 'nullable|file|max:2048'
         ]);
 
         // Handle file upload untuk poster
@@ -88,7 +88,7 @@ class EventController extends Controller
             'location' => 'required|string|max:255',
             'price' => 'required|numeric|min:0',
             'stock' => 'required|integer|min:1',
-            'poster' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
+            'poster' => 'nullable|file|max:2048'
         ]);
 
         // Handle file upload untuk poster
